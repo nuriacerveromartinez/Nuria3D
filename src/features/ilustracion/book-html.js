@@ -6,7 +6,7 @@ const cnt = () => SEGMENTS;
 const face = (f, cls, num) =>
   f.cover
     ? `<div class="face ${cls} cover ${f.end ? 'end' : ''}">${f.image ? `<img class="cover-art" src="${f.image}" alt="Portada del libro ilustrado More Than Meets the Eye">` : f.end ? '' : '<small>Libro ilustrado</small><h3>Ilustración</h3><span>Próximamente</span>'}<i class="shade"></i></div>`
-    : `<div class="face ${cls} page">${f.spread ? `<span class="spread-art spread-${f.spread.side}" style="--spread-image:url('${f.spread.image}')"></span>` : f.html || ''}<em>${num}</em><i class="shade"></i></div>`;
+    : `<div class="face ${cls} page">${f.spread ? `<span class="spread-art spread-${f.spread.side}" style="background-image:url('${f.spread.image}')"></span>` : f.html || ''}<em>${num}</em><i class="shade"></i></div>`;
 
 // Cada hoja recorta sus dos caras sobre una única superficie continua
 const seg = (l, i, k) => `

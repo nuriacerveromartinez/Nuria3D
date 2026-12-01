@@ -18,7 +18,9 @@
 .face.back .shade { background: linear-gradient(270deg, rgba(var(--ink-rgb), 0), rgba(var(--ink-rgb), .55)); }
 /* Las páginas quedan algo más pequeñas que las tapas, como en un libro real */
 .face.page { inset: 5px 6px 5px 0; background: #fbfcfc; border-radius: 0 3px 3px 0; overflow: visible; }
-.face.page .spread-art { position: absolute; z-index: 0; inset: 0; background-image: var(--spread-image); background-repeat: no-repeat; background-size: 200% 100%; }
+/* La imagen va en el style del elemento (no en una variable CSS): una url() relativa dentro de una variable
+   se resuelve desde el CSS compilado (assets/) y en producción daba 404 */
+.face.page .spread-art { position: absolute; z-index: 0; inset: 0; background-repeat: no-repeat; background-size: 200% 100%; }
 .face.page .spread-left { background-position: left center; }
 .face.page .spread-right { background-position: right center; }
 .face.page .shade { border-radius: inherit; }
