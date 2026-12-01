@@ -1,0 +1,52 @@
+/* Única fuente de verdad de los colores. Cambia aquí y se actualiza toda la web. */
+:root {
+  --oceano: #0c4767;      /* principal */
+  --pacific: #73a6ad;     /* secundario (decorativo sobre oscuro) */
+  --acero: #33707c;       /* secundario legible sobre claro */
+  --lavanda: #4c202e;     /* resalte (burdeos) */
+  --platino: #dcebee;
+  --ink: #08293c;
+  --blanco: #ffffff;
+  --negro: #000000;
+
+  /* canales RGB para usar con transparencia: rgba(var(--oceano-rgb), .5) */
+  --oceano-rgb: 12, 71, 103;
+  --lavanda-rgb: 76, 32, 46;
+  --pacific-rgb: 115, 166, 173;
+  --platino-rgb: 220, 235, 238;
+  --ink-rgb: 8, 41, 60;
+
+  --hero-end: #2b6f82;
+  --print-gris: #eee;
+  --print-borde: #ccc;
+  --print-texto: #333;
+}
+
+/* Pestaña "El corto": paleta propia */
+body.theme-corto {
+  --c-bg: #1a110c;
+  --c-bg2: #2a1b12;
+  --c-amber: #f0c96a;
+  --c-cream: #f4e8cf;
+  --c-tomato: #c2453a;
+  --c-olive: #8aa653;
+  --c-wood: #a06a3c;
+}
+
+/* Pestaña "Ilustración": colores tomados de las páginas del libro; el fondo cambia por sección (data-mood).
+   cielo #d0e6f2 (portada) · verde azulado #c9dfde (pp. 1-2) · amarillo suave #f3e6a8 (tinte del amarillo del libro; realza las láminas)
+   marino #304878 (título) · coral #f07878 / amarillo #f0d860 / rosa #f0a8d0 (detalles de los personajes) */
+body.theme-ilustracion {
+  --i-bg: #d0e6f2;
+  --i-bg2: rgba(255, 255, 255, .72);
+  --i-ink: #22304a;
+  --i-accent: #304878;
+  --i-dark: #22304a;
+  --i-sky: #d0e6f2;
+  --i-deco: #ffe28f;
+  --i-pink: var(--i-deco);
+  --i-muted: #3f5470;
+  --i-line: rgba(48, 72, 120, .18);
+  --i-coral: #f07878;          /* el pajarito y su aviso */
+  --i-coral-rgb: 240, 120, 120;
+}

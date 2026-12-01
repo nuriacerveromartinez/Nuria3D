@@ -1,0 +1,49 @@
+/* Accesibilidad: panel, voz, volver arriba y ajustes */
+.to-top { position: fixed; z-index: 40; right: 1.2rem; bottom: 1.2rem; width: 48px; height: 48px; display: grid; place-items: center; border: 2px solid rgba(255,255,255,.85); border-radius: 50%; background: rgba(31,45,75,.92); color: #fff; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.3); opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .3s, transform .3s, background .2s; }
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { background: #304878; }
+.a11y-fab { position: fixed; z-index: 40; left: 1.2rem; bottom: 1.2rem; width: 52px; height: 52px; display: grid; place-items: center; border: 2px solid #fff; border-radius: 50%; background: #304878; color: #fff; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.3); transition: transform .2s; }
+.a11y-fab:hover { transform: scale(1.08); }
+.a11y-fab[hidden], .a11y-panel[hidden] { display: none; }
+.a11y-panel { position: fixed; z-index: 41; left: 1.2rem; bottom: 5.2rem; box-sizing: border-box; width: min(320px, calc(100vw - 2.4rem)); max-height: calc(100vh - 7rem); overflow: hidden auto; padding: 1.1rem 1.2rem; border-radius: 14px; background: #fff; color: #1d2940; box-shadow: 0 14px 40px rgba(0,0,0,.35); font: 500 1rem/1.4 'Outfit', system-ui, sans-serif; }
+.a11y-panel h2 { margin: 0 0 .7rem; font-size: 1.25rem; color: #304878; }
+.a11y-panel label { display: flex; align-items: center; gap: .6rem; padding: .35rem 0; cursor: pointer; }
+.a11y-panel input[type=checkbox] { width: 1.2rem; height: 1.2rem; accent-color: #304878; }
+.a11y-panel select { margin-left: auto; min-width: 0; max-width: 100%; padding: .3rem .4rem; border-radius: 6px; border: 1px solid #8a97b3; font: inherit; }
+.a11y-panel label.a11y-field { flex-direction: column; align-items: stretch; gap: .3rem; }
+.a11y-panel label.a11y-field select { margin-left: 0; width: 100%; }
+.a11y-panel hr { border: 0; border-top: 1px solid #d5dbe8; margin: .7rem 0; }
+.a11y-note { margin: 0 0 .4rem; font-size: .9rem; color: #46566f; }
+.a11y-row { display: flex; gap: .5rem; margin-top: .6rem; }
+.a11y-row button { flex: 1; padding: .55rem .6rem; border: 2px solid #304878; border-radius: 8px; background: #304878; color: #fff; font: inherit; font-size: .9rem; cursor: pointer; }
+.a11y-row button:last-child { background: #fff; color: #304878; }
+.il-listen { display: inline-flex; align-items: center; gap: .45rem; margin-top: .8rem; padding: .45rem .95rem; border: 2px solid var(--i-accent); border-radius: 999px; background: transparent; color: var(--i-accent); font: inherit; font-size: 1.05rem; cursor: pointer; transition: background .2s, color .2s; }
+.il-listen:hover, .il-listen.speaking { background: var(--i-accent); color: #fff; }
+.il-listen.loading { animation: il-pulse 1s ease-in-out infinite; }
+@keyframes il-pulse { 50% { opacity: .55; } }
+.il-art-figure .il-listen { margin-top: .5rem; }
+.book-ctrl .il-listen { margin: 0 0 0 1rem; }
+#tab-ilustracion :focus-visible, .a11y-fab:focus-visible, .a11y-panel :focus-visible, .to-top:focus-visible { outline: 3px solid #1d2940; outline-offset: 3px; box-shadow: 0 0 0 6px #fff; }
+html.a11y-large { font-size: 120%; }
+html.a11y-legible body, html.a11y-legible body * { font-family: 'Atkinson Hyperlegible', Verdana, Arial, sans-serif !important; }
+html.a11y-calm *, html.a11y-calm *::before, html.a11y-calm *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html.a11y-calm .reveal { opacity: 1 !important; transform: none !important; }
+/* Alto contraste: texto negro/marino sobre blanco y marino/blanco/amarillo en la barra. El amarillo (--i-deco) se mantiene:
+   sobre el azul de la barra y de los botones es lo que más contrasta. */
+html.a11y-contrast body.theme-ilustracion { --i-bg: #fff !important; --i-ink: #000 !important; --i-accent: #0b2a5c !important; --i-muted: #000 !important; }
+html.a11y-contrast body.theme-ilustracion .nav { background: #0b2a5c; }
+html.a11y-contrast body.theme-ilustracion .brand, html.a11y-contrast body.theme-ilustracion .nav nav a { color: #fff; }
+html.a11y-contrast body.theme-ilustracion .nav nav a:hover, html.a11y-contrast body.theme-ilustracion .nav nav a.active { color: var(--i-deco); border-color: var(--i-deco); }
+/* Portada: misma composición que el modo normal (ilustración a pantalla completa, sin tapar ni oscurecer).
+   El contraste lo dan las propias letras: contorno blanco en el título y subrayado blanco detrás de cada línea de texto. */
+html.a11y-contrast #tab-ilustracion .il-hero-text { color: #000; opacity: 1 !important; } /* el parallax no lo desvanece */
+html.a11y-contrast #tab-ilustracion .il-hero h1 { color: #0b2a5c; text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 6px #fff, 0 0 10px #fff, 0 0 16px #fff; }
+html.a11y-contrast #tab-ilustracion .il-hero .il-eyebrow,
+html.a11y-contrast #tab-ilustracion .il-lead { display: inline; padding: .12em .45em; background: #fff; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+html.a11y-contrast #tab-ilustracion .il-hero .il-eyebrow { color: #0b2a5c; font-weight: 700; }
+html.a11y-contrast #tab-ilustracion .il-hero h1 { margin-top: .9rem; }
+html.a11y-contrast #tab-ilustracion .il-lead { color: #000; line-height: 2; }
+html.a11y-contrast #tab-ilustracion .il-hero .cta { margin-top: 1.5rem; }
+html.a11y-contrast #tab-ilustracion .btn.il-btn { background: #0b2a5c; color: #fff; border: 2px solid #0b2a5c; }
+html.a11y-contrast #tab-ilustracion .btn.il-ghost { background: #fff; color: #0b2a5c; border: 2px solid #0b2a5c; }
+html.a11y-contrast #tab-ilustracion .btn.il-ghost:hover { background: #0b2a5c; color: #fff; }

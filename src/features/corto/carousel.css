@@ -1,0 +1,57 @@
+/* Referentes: tira de película */
+.c-filmstrip { display: flex; gap: 1.1rem; overflow-x: auto; scroll-snap-type: x proximity; padding: 2.2rem 1.4rem; margin-inline: -.5rem; background: #0b0705; border-radius: 10px; cursor: grab; scrollbar-width: thin; scrollbar-color: var(--c-wood) transparent;
+  background-image: repeating-linear-gradient(90deg, rgba(244,232,207,.5) 0 14px, transparent 14px 32px), repeating-linear-gradient(90deg, rgba(244,232,207,.5) 0 14px, transparent 14px 32px);
+  background-size: 100% 8px, 100% 8px; background-position: 0 .6rem, 0 calc(100% - .6rem); background-repeat: no-repeat; }
+.c-filmstrip.grab { cursor: grabbing; scroll-snap-type: none; }
+.frame { position: relative; flex: 0 0 min(320px, 78vw); margin: 0; scroll-snap-align: center; border-radius: 6px; overflow: hidden; background: #000; border: 2px solid #2a1b12; user-select: none; }
+.frame img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; filter: sepia(.6) brightness(.8) contrast(1.05); transition: filter .6s, transform .8s; }
+.frame:hover img { filter: none; transform: scale(1.07); }
+.fno { position: absolute; top: .5rem; left: .6rem; font: 700 .75rem/1 monospace; color: var(--c-amber); letter-spacing: .1em; text-shadow: 0 1px 4px #000; }
+.frame figcaption { position: absolute; inset: auto 0 0 0; padding: 3rem 1rem 1rem; background: linear-gradient(transparent, rgba(11,7,5,.95) 45%); transform: translateY(calc(100% - 6.4rem)); transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.frame:hover figcaption, .frame:focus-within figcaption { transform: none; }
+.frame figcaption small { color: var(--c-amber); font-size: .75rem; }
+.frame figcaption h3 { margin: 0 0 .4rem; font-size: 1.35rem; }
+.frame figcaption p { font-size: .85rem; margin: 0; line-height: 1.5; }
+.c-hint { font-size: .8rem; color: var(--c-wood); text-align: right; }
+@media (hover: none) { .frame figcaption { transform: none; position: static; background: #0b0705; padding: 1rem; } }
+
+@media (max-width: 800px) {
+  .c-timeline::before, .c-timeline::after { left: 1.4rem; }
+  .tl-item, .tl-item.right { width: 100%; margin-left: 0; padding: 0 0 2.5rem 4rem; }
+  .tl-dot, .tl-item.right .tl-dot { left: 0; right: auto; }
+  .tl-item.reveal, .tl-item.right.reveal { transform: translateY(30px); }
+}
+
+/* Carrusel de referentes */
+.c-filmstrip { overflow: hidden; cursor: default; scroll-snap-type: none; display: block; touch-action: pan-y; }
+.c-track { display: flex; gap: 1.1rem; transition: transform .8s cubic-bezier(.65,0,.25,1); }
+.c-track .frame { flex: 0 0 calc((100% - 2.2rem) / 3); }
+.c-track .frame:not(.active) { opacity: .35; filter: saturate(.6); }
+.c-track .frame { transition: opacity .6s, filter .6s; }
+.c-ctrl { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.4rem; }
+.c-arrow { width: 2.8rem; height: 2.8rem; border-radius: 50%; border: 2px solid var(--c-amber); background: none; color: var(--c-amber); font-size: 1.2rem; cursor: pointer; transition: background .25s, color .25s, transform .25s; }
+.c-arrow:hover { background: var(--c-amber); color: var(--c-bg); transform: scale(1.1); }
+.c-dots { display: flex; gap: .55rem; }
+.c-dots button { width: .7rem; height: .7rem; padding: 0; border-radius: 99px; border: 0; background: rgba(244,232,207,.25); cursor: pointer; transition: width .4s, background .4s; }
+.c-dots button.on { width: 2rem; background: var(--c-amber); }
+@media (max-width: 999px) { .c-track .frame { flex-basis: calc((100% - 1.1rem) / 2); } }
+@media (max-width: 639px) {
+  .c-track .frame { flex-basis: 100%; }
+  .c-filmstrip { padding-inline: .8rem; }
+  .c-wrap { padding-inline: 1.1rem; }
+  .c-block h2, #tab-corto .c-block h2 { font-size: 2.1rem; }
+  .c-hero-text { padding-inline: 1.2rem; }
+  .c-quote blockquote { font-size: 1.2rem; }
+}
+
+@media (max-width: 560px) {
+  .nav { flex-wrap: wrap; justify-content: center; row-gap: .4rem; padding: .6rem .8rem; }
+  .nav nav { gap: 1.1rem; font-size: .9rem; }
+  .nav nav a { white-space: nowrap; }
+  .hero-text { padding: 0 1.2rem 4rem; }
+  .hero, .c-hero { min-height: 560px; }
+  .hero-text, .c-hero-text { padding-top: 6rem; }
+  .c-glow { width: 240px; height: 240px; right: -10%; }
+  .strip { padding-inline: 1.2rem; }
+  .viewer-layout, .section { padding-inline: 1rem; }
+}

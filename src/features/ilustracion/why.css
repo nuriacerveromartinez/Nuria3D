@@ -1,0 +1,54 @@
+/* «¿Por qué este libro?»: botón central, pajarito que se asoma y hoja que sube */
+
+/* Botón central inferior, entre accesibilidad (izquierda) y volver arriba (derecha) */
+/* Medio escondido bajo el borde de la pantalla, como el pájaro: solo asoma la mitad superior */
+.why-fab { position: fixed; z-index: 40; left: 50%; bottom: -32px; width: 64px; height: 64px; display: grid; place-items: start center; padding-top: 6px; border: 2px solid #fff; border-radius: 50%; background: var(--i-accent); color: #fff; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.3); transform: translateX(-50%); transition: transform .3s, opacity .3s; }
+.why-fab svg { width: 22px; height: 22px; }
+/* Al pasar el ratón o llegar con el teclado, se asoma un poco más */
+.why-fab:hover { transform: translate(-50%, -8px); }
+.why-fab:focus-visible { transform: translate(-50%, -14px); outline: 3px solid #1d2940; outline-offset: 3px; box-shadow: 0 0 0 6px #fff; }
+.why-fab[hidden] { display: none; }
+/* Llamada de atención: punto coral y una onda suave cada pocos segundos */
+.why-dot { position: absolute; top: 2px; right: 5px; width: 14px; height: 14px; border: 2px solid #fff; border-radius: 50%; background: var(--i-coral); }
+.why-fab::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--i-coral); opacity: 0; animation: why-ring 4.5s ease-out 2s infinite; pointer-events: none; }
+@keyframes why-ring { 0% { opacity: .8; transform: scale(1); } 30%, 100% { opacity: 0; transform: scale(1.7); } }
+/* Una vez abierta, deja de llamar la atención */
+.why-fab.seen .why-dot, .why-fab.seen::after { display: none; }
+/* Mientras el pájaro se asoma, el botón se aparta para dejarle el sitio */
+.why-fab.ducked { opacity: 0; transform: translate(-50%, 34px); pointer-events: none; }
+
+/* El pájaro sale desde el borde inferior de la pantalla: la base del GIF es ese borde */
+.why-bird { position: fixed; z-index: 39; left: 50%; bottom: 0; width: clamp(170px, 20vw, 240px); aspect-ratio: 480 / 161; transform: translateX(-50%); cursor: pointer; opacity: 0; }
+.why-bird.on { opacity: 1; }
+.why-bird.flip { transform: translateX(-50%) scaleX(-1); }
+.why-bird[hidden] { display: none; }
+
+/* Hoja inferior */
+html.why-lock { overflow: hidden; }
+.why-sheet { position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
+.why-sheet[hidden] { display: none; }
+.why-backdrop { position: absolute; inset: 0; background: rgba(34,48,74,.45); opacity: 0; transition: opacity .4s; }
+.why-panel { position: relative; width: min(960px, 100%); max-height: 90vh; max-height: 90dvh; overflow: hidden auto; overscroll-behavior: contain; padding: clamp(1.6rem, 4vw, 2.8rem) clamp(1.2rem, 4vw, 3rem) clamp(1.6rem, 4vw, 2.6rem); border-radius: 26px 26px 0 0; background: #fff; color: var(--i-ink); box-shadow: 0 -12px 40px rgba(0,0,0,.25); transform: translateY(100%); transition: transform .42s cubic-bezier(.2,.8,.2,1); }
+.why-panel:focus { outline: none; }
+.why-sheet.open .why-backdrop { opacity: 1; }
+.why-sheet.open .why-panel { transform: none; }
+.why-close { position: absolute; top: .8rem; right: .9rem; width: 42px; height: 42px; border: 0; border-radius: 50%; background: var(--i-sky); color: var(--i-accent); font-size: 1.7rem; line-height: 1; cursor: pointer; }
+.why-close:hover { background: var(--i-accent); color: #fff; }
+.why-close:focus-visible { outline: 3px solid #1d2940; outline-offset: 3px; }
+
+.why-body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(1.2rem, 4vw, 3rem); align-items: center; }
+.why-art { position: relative; margin: 0; display: flex; justify-content: center; }
+.why-art::before { content: ''; position: absolute; inset: 8% 2% 4%; background: var(--i-sky); border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; }
+.why-art img { position: relative; display: block; width: 100%; max-height: 62vh; object-fit: contain; }
+.why-copy h2 { margin: 0 0 1rem; color: var(--i-accent); font-family: 'Patrick Hand', cursive; font-weight: 400; font-size: clamp(2.2rem, 4.5vw, 3.2rem); line-height: 1; }
+.why-copy p:not(.il-eyebrow) { margin: 0 0 1rem; font-size: 1.08rem; line-height: 1.7; }
+.why-copy .why-soon { color: var(--i-muted); font-style: italic; }
+
+@media (max-width: 700px) {
+  .why-body { grid-template-columns: 1fr; }
+  .why-art img { max-height: 38vh; }
+  .why-copy { text-align: center; }
+}
+
+html.a11y-calm .why-fab::after { display: none; }
+@media (prefers-reduced-motion: reduce) { .why-fab::after { display: none; } .why-panel, .why-backdrop { transition: none; } }

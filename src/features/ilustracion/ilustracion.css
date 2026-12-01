@@ -1,0 +1,125 @@
+/* Pestaña Ilustración */
+body.theme-ilustracion { background: var(--i-bg); color: var(--i-ink); transition: background-color .9s ease; }
+body.theme-ilustracion .nav { background: rgba(38,60,102,.94); }
+body.theme-ilustracion .brand, body.theme-ilustracion .nav nav a { color: #f5fbff; }
+body.theme-ilustracion .brand span { color: var(--i-pink); }
+/* El logo usa la letra de los títulos del libro, como en El corto */
+body.theme-ilustracion .brand { font-family: 'Patrick Hand', cursive; font-weight: 400; font-size: 1.55rem; }
+body.theme-ilustracion .nav nav a:hover, body.theme-ilustracion .nav nav a.active { color: var(--i-deco); border-color: var(--i-deco); }
+body.theme-ilustracion .footer { color: var(--i-muted); }
+
+#tab-ilustracion .il-protagonist, #tab-ilustracion .il-friend-card, #tab-ilustracion .il-art-figure { transition: background-color .9s ease, border-color .9s ease, opacity .8s, transform .8s; }
+#tab-ilustracion h2, #tab-ilustracion .il-eyebrow, #tab-ilustracion .il-role, #tab-ilustracion .il-sub, #tab-ilustracion figcaption { transition: color .9s ease; }
+@media (prefers-reduced-motion: reduce) { body.theme-ilustracion, #tab-ilustracion * { transition: none !important; } }
+#tab-ilustracion h1, #tab-ilustracion h2, #tab-ilustracion h3 {
+  font-family: 'Patrick Hand', cursive;
+  font-weight: 400;
+}
+.il-hero {
+  --il-nav-offset: 58px;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 520px;
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  background: var(--i-sky);
+}
+.il-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+#tab-ilustracion .il-hero-cover { inset: 0; z-index: 0; object-fit: cover; object-position: center; }
+.il-hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(208,230,242,0) 35%, rgba(208,230,242,.86) 72%, var(--i-sky) 100%);
+}
+.il-hero-text { position: relative; z-index: 1; width: 100%; max-width: 1080px; padding: 0 2rem 5rem; color: var(--i-ink); }
+.il-eyebrow { margin-bottom: .7rem; color: var(--i-accent); font-size: .82rem; letter-spacing: .16em; text-transform: uppercase; }
+.il-hero h1 { color: var(--i-accent); font-size: clamp(3.2rem, 9vw, 7rem); line-height: .92; }
+.il-lead { max-width: 640px; margin: 1.1rem 0 1.7rem; color: var(--i-ink); font-size: 1.15rem; line-height: 1.65; }
+.il-hero .cta { gap: .75rem; }
+.btn.il-btn { background: var(--i-pink); color: #1b2940; }
+.btn.il-btn:hover { filter: brightness(1.08); }
+.btn.il-ghost { border: 2px solid var(--i-accent); color: var(--i-accent); }
+.btn.il-ghost:hover { background: var(--i-accent); color: #fff; }
+.il-wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(1.2rem, 3vw, 2.5rem) 5rem; }
+.il-block { padding-top: 5rem; scroll-margin-top: 6rem; }
+.il-block h2 { color: var(--i-accent); font-size: clamp(2.6rem, 4.8vw, 3.6rem); line-height: 1; }
+.il-sub { margin: .55rem 0 1.8rem; color: var(--i-muted); font-size: 1.05rem; line-height: 1.6; }
+.il-section-heading { max-width: 760px; margin-bottom: 2rem; }
+.il-section-heading .il-eyebrow, .il-friends-heading .il-eyebrow { color: var(--i-accent); }
+.il-section-heading .il-sub { margin-bottom: 0; }
+/* Protagonistas: Isabella y Mateo, de la misma edad, en una sola fila sobre la misma línea de suelo */
+.il-protagonist { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.5rem, 3vw, 2.5rem); align-items: start; padding-top: 2.2rem; }
+.il-protagonist-visual { position: relative; display: flex; align-items: flex-end; justify-content: center; height: clamp(300px, 46vw, 500px); }
+.il-protagonist-visual::before { content: ''; position: absolute; left: 4%; right: 4%; top: 6%; bottom: 7%; background: #fff; border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; }
+.il-duo-mateo .il-protagonist-visual::before { border-radius: 44% 56% 46% 54% / 56% 46% 54% 44%; }
+.il-protagonist-visual::after { content: ''; position: absolute; left: 14%; right: 14%; bottom: 3.5%; height: 18px; border-radius: 50%; background: rgba(34,48,74,.18); filter: blur(9px); }
+.il-protagonist-visual img { position: relative; z-index: 1; display: block; max-width: 92%; height: calc(92% * var(--s, .95) / .95); object-fit: contain; object-position: center bottom; margin-bottom: 4%; cursor: pointer; transition: transform .35s; }
+.il-duo-card:hover .il-protagonist-visual img { transform: translateY(-6px); }
+.il-character-index { position: absolute; z-index: 2; top: 0; left: 0; color: var(--i-accent); font-size: .78rem; letter-spacing: .16em; }
+.il-character-index i, .il-role i { color: var(--i-accent); font-style: normal; }
+.il-protagonist-copy { position: relative; z-index: 2; padding: 1.4rem .3rem 0; text-align: center; }
+.il-role { margin: 0 0 .45rem; color: var(--i-accent); font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.il-protagonist h3 { color: var(--i-accent); font-size: clamp(3.2rem, 7.5vw, 6.4rem); line-height: .9; transform: rotate(-3deg); }
+.il-duo-mateo h3 { transform: rotate(2deg); }
+.il-protagonist-copy > p:not(.il-role), .il-friend-copy > p:not(.il-role) { margin: 1rem 0 1.25rem; color: var(--i-muted); line-height: 1.7; }
+.il-text-link { margin-top: .25rem; border: 0; background: none; color: var(--i-accent); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.il-text-link:hover { color: var(--i-ink); }
+.il-text-link span { display: inline-block; margin-left: .35rem; transition: transform .2s; }
+.il-text-link:hover span { transform: translate(3px, -3px); }
+.il-friends-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin: 3.7rem 0 1.25rem; }
+.il-friends-heading h3 { color: var(--i-ink); font-size: 2.4rem; line-height: 1; }
+.il-friends-heading > p { max-width: 300px; margin: 0 0 .3rem; color: var(--i-muted); text-align: right; }
+/* Las amigas caminan sobre la misma acera amarilla y gris de la portada */
+.il-friend-grid { --fh: 340px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+.il-friend-card { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.il-friend-visual { position: relative; display: grid; place-items: end center; width: 100%; height: calc(var(--fh) + 14px); margin: 0; padding-bottom: 14px; align-content: end; }
+.il-friend-visual::after { content: ''; position: absolute; z-index: 0; left: -.75rem; right: -.75rem; bottom: 0; height: 48px; border-top: 2px solid var(--i-dark); background: linear-gradient(#f0d860, #f0d860) 0 32% / 100% 4px no-repeat, linear-gradient(#f0d860, #f0d860) 0 68% / 100% 4px no-repeat, #aeb2b4; }
+.il-friend-visual img { position: relative; z-index: 1; display: block; width: 100%; height: calc(var(--fh) * var(--s, 1)); object-fit: contain; object-position: center bottom; cursor: pointer; transition: transform .35s; }
+.il-friend-card:hover .il-friend-visual img { transform: translateY(-6px); }
+.il-friend-copy { padding: 1.4rem .5rem 0; max-width: 340px; }
+.il-friend-copy h3 { color: var(--i-accent); font-size: 2.6rem; line-height: 1; }
+.il-book-section { text-align: center; }
+.il-book-section h2::after { content: ''; display: block; width: 54px; height: 4px; margin: .6rem auto 0; border-radius: 4px; background: var(--i-accent); }
+.il-book-section .il-sub { margin-bottom: .8rem; }
+.il-book-section .book-ctrl { color: var(--i-ink); }
+.il-book-section .book-ctrl span { font-family: 'Patrick Hand', cursive; font-size: 1.25rem; }
+.il-book-section .nav-arrow-s { border-color: var(--i-accent); color: var(--i-accent); }
+.il-book-section .nav-arrow-s:hover:not(:disabled) { background: var(--i-accent); color: #fff; }
+/* Láminas sueltas sobre la mesa: papel sin marco, ligeramente ladeado y sujeto con cinta */
+.il-art-grid { display: grid; gap: clamp(3rem, 7vw, 5rem); padding-top: 1rem; }
+.il-art-figure { position: relative; margin: 0; text-align: center; }
+.il-art-figure::before { content: ''; position: absolute; z-index: 2; top: -14px; left: 50%; width: 112px; height: 28px; margin-left: -56px; background: rgba(240,216,96,.78); box-shadow: 0 1px 4px rgba(34,48,74,.25); transform: rotate(-3deg); }
+.il-art-figure img { display: inline-block; width: 100%; max-height: 72vh; object-fit: contain; border-radius: 2px; box-shadow: 0 16px 36px rgba(34,48,74,.28); transform: rotate(-.6deg); cursor: pointer; }
+.il-art-figure:nth-child(even) img { transform: rotate(.6deg); }
+.il-art-figure:nth-child(even)::before { transform: rotate(3deg); }
+.il-art-feature img { width: auto; max-width: 100%; transform: none; }
+.il-art-feature::before { display: none; }
+.il-art-figure figcaption { padding: 1.2rem .35rem 0; color: var(--i-accent); font-size: 1.6rem; }
+@media (max-width: 800px) {
+  .il-hero { --il-nav-offset: 50px; height: 100vh; height: 100svh; min-height: 540px; }
+  #tab-ilustracion .il-hero-cover { object-position: center; }
+  .il-hero-text { padding: 0 1.4rem 3rem; }
+  .il-protagonist-visual { height: clamp(260px, 56vw, 420px); }
+  .il-friend-grid { --fh: 270px; }
+  .il-friend-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .il-friend-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .il-hero { height: 100vh; height: 100svh; min-height: 520px; }
+  .il-hero-text { padding: 0 1.2rem 2.2rem; }
+  .il-hero h1 { font-size: clamp(3.4rem, 14vw, 5.2rem); }
+  .il-lead { font-size: 1rem; line-height: 1.5; }
+  .il-hero .cta { gap: .55rem; }
+  .il-hero .btn { padding: .7rem 1rem; font-size: .9rem; }
+  .il-block { padding-top: 3.75rem; }
+  .il-protagonist-copy > p:not(.il-role) { font-size: .88rem; margin: .5rem 0 .8rem; line-height: 1.5; }
+  .il-friends-heading { display: block; margin-top: 3rem; }
+  .il-friends-heading > p { margin-top: .7rem; text-align: left; }
+  .il-friend-grid { gap: .8rem; }
+  .il-friend-grid { --fh: 210px; }
+  .il-friend-copy { padding: 1rem .2rem 0; }
+  .il-friend-copy h3 { font-size: 1.9rem; }
+  .il-friend-copy > p:not(.il-role) { font-size: .9rem; margin: .6rem 0 0; }
+}

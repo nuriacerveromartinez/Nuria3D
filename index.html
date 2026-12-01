@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nuria Cervero Martínez · Animadora y modeladora 3D</title>
+    <meta name="description" content="Portfolio de Nuria Cervero Martínez, animadora y modeladora 3D: animaciones, props y modelos interactivos." />
+    <!-- Autoría y reserva de derechos (incluida la minería de datos y el entrenamiento de IA). No eliminar: ver AGENTS.md -->
+    <meta name="author" content="Nuria Cervero Martínez" />
+    <meta name="copyright" content="© 2026 Nuria Cervero Martínez. Todos los derechos reservados." />
+    <meta name="rights" content="© 2026 Nuria Cervero Martínez. Todos los derechos reservados. Prohibido su uso para entrenar IA y para minería de textos y datos; la autora se opone expresamente (art. 4.3 Directiva (UE) 2019/790)." />
+    <meta name="robots" content="noai, noimageai" />
+    <meta name="tdm-reservation" content="1" />
+    <meta name="tdm-policy" content="https://nuriacervero.com/" />
+    <link rel="canonical" href="https://nuriacervero.com/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:wght@600;700&family=Kaushan+Script&family=Patrick+Hand&display=swap" rel="stylesheet" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="nav">
+      <a class="brand" href="#inicio">Nuria<span>.</span>3D</a>
+      <nav>
+        <a href="#inicio" data-tab="inicio">Inicio</a>
+        <a href="#mi-3d" data-tab="mi-3d">Mi 3D</a>
+        <a href="#corto" data-tab="corto">El corto</a>
+        <a href="#ilustracion" data-tab="ilustracion">Ilustración</a>
+        <a href="#cv" data-tab="cv">Sobre mí</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="tab-inicio" class="tab">
+        <div class="hero">
+          <img class="hero-poster" src="img/TheTasteOfMemories/Cuadro.webp" alt="" />
+          <video class="hero-poster bg-video" src="video/TheTasteOfMemories.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+          <div class="hero-overlay"></div>
+          <div class="hero-text">
+            <p class="eyebrow">Nuria Cervero Martínez · Animadora 3D</p>
+            <h1>The Taste<br />of Memories</h1>
+            <p class="lead">Mi cortometraje de animación 3D: un abuelo, una receta y un recuerdo que sabe a hogar.</p>
+            <div class="cta">
+              <button class="btn primary play" data-play>▶ Ver el corto</button>
+              <a class="btn ghost" href="#corto">Cómo se hizo</a>
+            </div>
+            <p class="hero-meta">1 min · Animación 3D · Maya · After Effects · TFG U-tad 2026</p>
+          </div>
+        </div>
+
+        <div id="home-body"></div>
+      </section>
+
+      <section id="tab-corto" class="tab" hidden></section>
+      <section id="tab-ilustracion" class="tab" hidden></section>
+      <section id="tab-cv" class="tab" hidden></section>
+
+      <section id="tab-mi-3d" class="tab" hidden>
+        <div class="section viewer-section">
+          <h2>Mi 3D</h2>
+          <p class="section-sub">Elige una pieza y arrastra para girarla.</p>
+          <div class="viewer-layout">
+            <div class="viewer-box">
+              <canvas id="viewer"></canvas>
+              <video id="viewer-video" controls loop playsinline hidden></video>
+              <div id="viewer-status" class="viewer-status">Cargando…</div>
+              <div id="viewer-info" class="viewer-info"><small></small><strong></strong></div>
+              <div id="viewer-count" class="viewer-count"></div>
+              <button id="btn-prev" class="nav-arrow prev" aria-label="Anterior">‹</button>
+              <button id="btn-next" class="nav-arrow next" aria-label="Siguiente">›</button>
+              <div class="viewer-hint" aria-hidden="true">⟷ Arrastra para girar</div>
+              <div class="viewer-tools">
+                <button id="btn-rotate" class="chip active">Auto-rotar</button>
+                <button id="btn-reset" class="chip">Vista frontal</button>
+              </div>
+              <div id="renderer-badge" class="badge"></div>
+            </div>
+            <ul id="model-list" class="model-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="lightbox" class="lightbox" hidden>
+      <button class="lb-close" aria-label="Cerrar">×</button>
+      <img alt="" />
+    </div>
+
+    <div id="film" class="lightbox film" hidden>
+      <button class="lb-close" aria-label="Cerrar">×</button>
+      <video controls playsinline preload="none" poster="img/TheTasteOfMemories/Cuadro.webp"></video>
+    </div>
+
+    <footer class="footer">
+      <p>© 2026 Nuria Cervero Martínez · Todos los derechos reservados.</p>
+      <p class="footer-legal">Las imágenes, ilustraciones, animaciones, vídeos y modelos 3D de esta web son obra de su autora, salvo las referencias de otros estudios, que se citan con su autoría. Queda prohibida su reproducción, distribución, comunicación pública o transformación sin autorización escrita. <strong>Queda prohibido usarlas para entrenar, ajustar o alimentar sistemas de inteligencia artificial y para cualquier minería de textos y datos.</strong> La autora se opone expresamente a estos usos conforme al art. 4.3 de la Directiva (UE) 2019/790.</p>
+    </footer>
+  </body>
+</html>

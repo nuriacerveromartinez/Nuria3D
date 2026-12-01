@@ -1,0 +1,16 @@
+# Dependencias y compilación
+node_modules/
+dist/
+
+# Obra sin proteger: NUNCA al repositorio (sería público y sin marca de agua)
+originales/
+# Archivos de trabajo 3D (1,6 GB, varios >100 MB que GitHub rechaza)
+Modelos/
+
+# Temporales de scripts y sistema
+scripts/.tmp-*/
+.DS_Store
+Thumbs.db
+*.log
+.env*
+.claude/settings.local.json
