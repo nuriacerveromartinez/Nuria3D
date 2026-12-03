@@ -85,6 +85,9 @@ body.theme-ilustracion .footer { color: var(--i-muted); }
 .il-book-section .il-sub { margin-bottom: .8rem; }
 .il-book-section .book-ctrl { color: var(--i-ink); }
 .il-book-section .book-ctrl span { font-family: 'Patrick Hand', cursive; font-size: 1.25rem; }
+/* En móvil, «Escuchar página» baja a su propia línea: si no, la fila ensancha toda la página y descuadra las capas fijas */
+.il-book-section .book-ctrl { flex-wrap: wrap; row-gap: .4rem; }
+@media (max-width: 560px) { .il-book-section .book-ctrl .il-listen { margin: 0; } }
 .il-book-section .nav-arrow-s { border-color: var(--i-accent); color: var(--i-accent); }
 .il-book-section .nav-arrow-s:hover:not(:disabled) { background: var(--i-accent); color: #fff; }
 /* Láminas sueltas sobre la mesa: papel sin marco, ligeramente ladeado y sujeto con cinta */

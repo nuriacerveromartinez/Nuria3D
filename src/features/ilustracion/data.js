@@ -56,8 +56,12 @@ export const why = {
   title: '¿Por qué este libro?',
   image: 'personajes/Nuria.webp',
   alt: 'Ilustración de Nuria, la autora, sonriendo con un pincel en la mano',
-  // Pendiente: un párrafo por elemento. Mientras esté vacío se muestra `soon`.
-  text: [],
+  // Un párrafo por elemento. Si se vacía, se muestra `soon`.
+  text: [
+    '¡Hola! Soy Nuria, una artista apasionada por contar historias que abrazan la diversidad. Mi trabajo en aulas junto a niños y niñas con distintas capacidades me ha enseñado que la inclusión no se explica con grandes discursos, sino compartiendo lápices, juegos y aventuras. Este proyecto nace de esas experiencias reales, transformándolas en ilustraciones llenas de color, empatía y autenticidad.',
+  ],
+  // Firma manuscrita al pie de la nota (solo se muestra si hay texto)
+  sign: 'Nuria',
   soon: 'Muy pronto te contaré aquí por qué nació este libro.',
 };
 
