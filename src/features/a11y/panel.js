@@ -10,7 +10,7 @@ const PANEL_HTML = `
     <label><input type="checkbox" data-opt="legible"> Letra sencilla y legible</label>
     <label><input type="checkbox" data-opt="calm"> Sin animaciones</label>
     <hr />
-    <p class="a11y-note">Voz: pulsa «Escuchar» junto a cada imagen o página del libro.</p>
+    <p class="a11y-note">Para oír los textos, pulsa «Escuchar» junto a cada imagen o página del libro.</p>
     <label class="a11y-field">Voz <select data-opt="voice" aria-label="Voz"></select></label>
     <label>Velocidad de la voz
       <select data-opt="rate"><option value="0.8">Lenta</option><option value="1">Normal</option><option value="1.25">Rápida</option></select></label>

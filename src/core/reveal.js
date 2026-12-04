@@ -1,6 +1,6 @@
 import { $$, reduceMotion } from '../shared/dom.js';
 
-const REVEAL = '.about-text, .path li, .work, .cta-end > *, .section h2, .section-sub, .card, .c-block > :not(.c-timeline), .tl-item, .c-gallery figure, .c-frames figure, .c-phases li, .c-facts, .c-light article, .cv-block > :not(.cv-cols), .cv-cols > div, .cv-item, .cv-skills li, .cv-courses li, .cv-social article, .cv-langs li';
+const REVEAL = '.about-text, .path li, .work, .cta-end > *, .section h2, .section-sub, .card, .c-block > :not(.c-timeline), .tl-item, .c-gallery figure, .c-frames figure, .c-phases li, .c-facts, .c-light article, .cv-block > :not(.cv-cols), .cv-cols > div, .cv-item, .cv-band-part, .cv-tools li, .cv-traits li, .cv-rows li, .cv-langs li';
 
 // Los vídeos de fondo solo se reproducen mientras se ven
 function initBackgroundVideos() {

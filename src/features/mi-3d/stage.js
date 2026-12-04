@@ -10,7 +10,7 @@ let currentId = null;
 function ensureViewer() {
   if (!viewerPromise) {
     const status = $('#viewer-status');
-    viewerPromise = import('./viewer.js').then(async ({ createViewer }) => {
+    viewerPromise = import('../../shared/viewer.js').then(async ({ createViewer }) => {
       viewer = await createViewer($('#viewer'), {
         onStatus: (t) => {
           status.textContent = t;

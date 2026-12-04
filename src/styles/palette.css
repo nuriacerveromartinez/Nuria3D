@@ -1,28 +1,53 @@
-/* Única fuente de verdad de los colores. Cambia aquí y se actualiza toda la web. */
+/* Única fuente de verdad de los colores. Cambia aquí y se actualiza toda la web.
+   Cuatro bloques: 1) base blanco/negro · 2) paleta general (por defecto) · 3) El corto · 4) Ilustración.
+   Fuera de este archivo no se escriben colores sueltos: solo var(--x) o rgba(var(--x-rgb), alfa). */
+
+
+/* ───────── 1. BASE: blanco y negro ───────── */
 :root {
-  --oceano: #0c4767;      /* principal */
-  --pacific: #73a6ad;     /* secundario (decorativo sobre oscuro) */
-  --acero: #33707c;       /* secundario legible sobre claro */
-  --lavanda: #4c202e;     /* resalte (burdeos) */
-  --platino: #dcebee;
-  --ink: #08293c;
   --blanco: #ffffff;
-  --negro: #000000;
-
-  /* canales RGB para usar con transparencia: rgba(var(--oceano-rgb), .5) */
-  --oceano-rgb: 12, 71, 103;
-  --lavanda-rgb: 76, 32, 46;
-  --pacific-rgb: 115, 166, 173;
-  --platino-rgb: 220, 235, 238;
-  --ink-rgb: 8, 41, 60;
-
-  --hero-end: #2b6f82;
-  --print-gris: #eee;
-  --print-borde: #ccc;
-  --print-texto: #333;
+  --negro: #070707;
+  --blanco-rgb: 255, 255, 255;
+  --negro-rgb: 7, 7, 7;
 }
 
-/* Pestaña "El corto": paleta propia */
+
+/* ───────── 2. PALETA GENERAL ─────────
+   Es la que se usa por defecto: Inicio, Mi 3D, Sobre mí, barra superior, pie, lightbox y reproductor.
+   Cuatro colores de identidad · armonía fría-cálida.
+   Peso visual: 60 % neutros · 25 % azules · 15 % acentos.
+   Sin degradados entre dos colores: fondos planos; solo se permiten veladuras de UN color con transparencia. */
+:root {
+  /* Neutros (60 %): fondo de la página y superficies */
+  --niebla: #e1edee;      /* fondo general: tinte de Pacific al 22 % sobre blanco (no es un color nuevo) */
+  /* (--blanco: tarjetas y superficies sobre --niebla) */
+
+  /* Azules (25 %) */
+  --ocean: #104b68;       /* 01 OCEAN · azul principal: identidad, títulos, barra, bloques de color */
+  --ink: #082d40;         /* 02 INK · azul profundo: visor 3D, fondos oscuros y texto */
+
+  /* Acentos (15 %) */
+  --pacific: #78aeb2;     /* 03 PACIFIC · turquesa suave: iluminación 3D y detalles decorativos (no para texto sobre claro) */
+  --sunlight: #f2c66d;    /* 04 SUNLIGHT · amarillo dorado: llamadas a la acción y detalles (sobre él, texto --ink) */
+
+  /* Canales RGB para transparencias: rgba(var(--ocean-rgb), .5) */
+  --niebla-rgb: 225, 237, 238;
+  --ocean-rgb: 16, 75, 104;
+  --ink-rgb: 8, 45, 64;
+  --pacific-rgb: 120, 174, 178;
+  --sunlight-rgb: 242, 198, 109;
+
+  /* Derivados (no son colores nuevos) */
+  --texto-suave: rgba(var(--ink-rgb), .72);   /* textos secundarios sobre claro */
+
+  /* Impresión del CV: solo grises del negro base */
+  --print-gris: rgba(var(--negro-rgb), .06);
+  --print-borde: rgba(var(--negro-rgb), .2);
+  --print-texto: var(--negro);
+}
+
+
+/* ───────── 3. EL CORTO ───────── */
 body.theme-corto {
   --c-bg: #1a110c;
   --c-bg2: #2a1b12;
@@ -33,7 +58,9 @@ body.theme-corto {
   --c-wood: #a06a3c;
 }
 
-/* Pestaña "Ilustración": colores tomados de las páginas del libro; el fondo cambia por sección (data-mood).
+
+/* ───────── 4. ILUSTRACIÓN ─────────
+   Colores tomados de las páginas del libro; el fondo cambia por sección (data-mood).
    cielo #d0e6f2 (portada) · verde azulado #c9dfde (pp. 1-2) · amarillo suave #f3e6a8 (tinte del amarillo del libro; realza las láminas)
    marino #304878 (título) · coral #f07878 / amarillo #f0d860 / rosa #f0a8d0 (detalles de los personajes) */
 body.theme-ilustracion {
@@ -51,4 +78,13 @@ body.theme-ilustracion {
   --i-coral-rgb: 240, 120, 120;
   --i-accent-rgb: 48, 72, 120;
   --i-paper: #fffdf5;          /* papel de cuaderno de «¿Por qué este libro?» */
+
+  /* Libro 3D (book.css): conserva los tonos que tenía, independientes de la paleta general */
+  --i-book-line: #0c4767;      /* flechas y controles */
+  --i-book-muted: #33707c;     /* número de página */
+  --i-book-light: #dcebee;     /* texto de la cubierta */
+  --i-book-cover: #cfe8f3;     /* cubierta */
+  --i-book-pacific: #73a6ad;
+  --i-book-pacific-rgb: 115, 166, 173;
+  --i-book-ink-rgb: 8, 41, 60; /* sombras y pliegues */
 }

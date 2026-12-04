@@ -50,7 +50,7 @@ export const light = () => `
         </article>
         <article class="day">
           <h3>El recuerdo de la madre</h3>
-          <p>Día. Luz difusa, suave y sobreexpuesta, sin sombras duras: la pureza atemporal de los recuerdos felices.</p>
+          <p>Día. Luz difusa, suave y sobreexpuesta, sin sombras duras, para transmitir la pureza atemporal de los recuerdos felices.</p>
           <img src="${I('frame-madre.webp')}" alt="Flashback diurno" data-lb="light" loading="lazy" />
         </article>
       </div>
@@ -58,7 +58,7 @@ export const light = () => `
 
     <section class="c-block">
       <h2>El dilema de la sopa</h2>
-      <p class="c-sub">El mayor reto técnico: equilibrar calidad y viabilidad.</p>
+      <p class="c-sub">El mayor reto técnico fue equilibrar calidad y viabilidad.</p>
       <ol class="c-phases">
         ${fases.map(([n, t, d]) => `<li><span class="n">${n}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}
       </ol>

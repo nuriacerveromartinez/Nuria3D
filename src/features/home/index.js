@@ -1,12 +1,48 @@
 import './home.css';
 import { skills } from '../../shared/data/cv.js';
-import { works, path } from './data.js';
+import { hero, works, path } from './data.js';
 import { initSlides } from './slides.js';
+import { initLiveModel } from './live-model.js';
+
+// Portada: presentación (quién es, qué hace, qué busca) + un modelo 3D girando en vivo + accesos a cada disciplina
+const heroSection = () => `
+    <section class="home-hero">
+      <div class="home-hero-in">
+        <div class="home-intro">
+          <p class="home-hi">${hero.hi}</p>
+          <h1>${hero.name}</h1>
+          <p class="home-role">${hero.role}</p>
+          <p class="home-pitch">${hero.pitch}</p>
+          <div class="home-seek">
+            <p class="home-seek-title">${hero.seekTitle}</p>
+            <ul>${hero.seek.map((s) => `<li>${s}</li>`).join('')}</ul>
+          </div>
+          <div class="cta">
+            <a class="btn primary" href="#trabajos">Ver mi trabajo</a>
+            <a class="btn ghost" href="#cv">Mi CV</a>
+            <a class="btn ghost" href="mailto:nuriacerveromartinez@gmail.com">Contactar</a>
+          </div>
+        </div>
+        <figure class="home-stage" data-live-model="${hero.live.model}">
+          <img class="home-stage-poster" src="${hero.live.poster}" alt="" />
+          <canvas role="img" aria-label="Modelo 3D de ${hero.live.title} girando en tiempo real"></canvas>
+          <p class="home-stage-status" hidden></p>
+          <figcaption>
+            <span class="home-live"><i aria-hidden="true"></i>En vivo</span>
+            <span><strong>${hero.live.title}</strong> · ${hero.live.game}</span>
+            <span class="home-hint">Arrastra para girar</span>
+          </figcaption>
+        </figure>
+      </div>
+      <nav class="home-doors" aria-label="Mis disciplinas">
+        ${hero.doors.map(([href, title, sub], i) => `<a href="${href}"><span class="home-door-n" aria-hidden="true">0${i + 1}</span><span class="home-door-t">${title}<small>${sub}</small></span><span class="home-door-go" aria-hidden="true">→</span></a>`).join('')}
+      </nav>
+    </section>`;
 
 const about = () => `
     <section class="section about">
       <div class="about-text">
-        <h2>Hola, soy Nuria</h2>
+        <h2>Mi recorrido</h2>
         <p>Animadora y modeladora 3D especializada en <strong>acting de personajes</strong>. He sacado adelante un cortometraje 3D completo y he modelado props de alta fidelidad en prácticas profesionales.</p>
         <ul class="tool-chips">${skills.map((s) => `<li>${s[0]}</li>`).join('')}</ul>
         <a class="btn primary" href="#cv">Ver mi CV completo</a>
@@ -34,9 +70,9 @@ const work = (w) => `
         </a>`;
 
 const worksSection = () => `
-    <section class="section works">
+    <section class="section works" id="trabajos">
       <h2>Mis trabajos</h2>
-      <p class="section-sub">Un vistazo rápido: entra en cada uno para ver todo el detalle.</p>
+      <p class="section-sub">Un vistazo rápido a cada proyecto. Entra en cualquiera para ver todo el detalle.</p>
       ${works.map(work).join('')}
     </section>`;
 
@@ -51,6 +87,7 @@ const contact = () => `
     </section>`;
 
 export function mountHome(el) {
-  el.innerHTML = about() + worksSection() + contact();
+  el.innerHTML = heroSection() + about() + worksSection() + contact();
   initSlides(el);
+  initLiveModel(el);
 }

@@ -12,7 +12,7 @@ Portfolio web de **Nuria Cervero Martínez**, animadora y modeladora 3D. Una sol
 
 | Pestaña | Hash | Contenido |
 |---|---|---|
-| Inicio | `#inicio` | Hero con vídeo del corto, "Hola, soy Nuria", resumen de trabajos (carruseles), contacto |
+| Inicio | `#inicio` | Portada de presentación (quién es, qué busca, modelo 3D girando en vivo y accesos a cada disciplina), "Mi recorrido", resumen de trabajos (carruseles), contacto |
 | Mi 3D | `#mi-3d` | Visor 3D interactivo (three.js) de props modelados |
 | El corto | `#corto` | Making of del cortometraje *The Taste of Memories* (TFG U-tad 2026) |
 | Ilustración | `#ilustracion` | Libro ilustrado *More Than Meets the Eye*: personajes, libro 3D que pasa páginas, láminas, voz/accesibilidad |
@@ -41,7 +41,7 @@ npm run protect   # marca de agua + metadatos de derechos: originales/ → publi
 ## 3. Estructura de carpetas
 
 ```
-index.html              # esqueleto: nav, hero de Inicio, contenedores de pestañas, visor 3D, lightbox, reproductor
+index.html              # esqueleto: nav, contenedores de pestañas, visor 3D, lightbox, reproductor (la portada de Inicio la genera home/)
 src/
   main.js               # punto de entrada: monta cada feature e inicializa el core
   core/                 # infraestructura transversal (no sabe nada de contenido)
@@ -101,27 +101,34 @@ Separación habitual dentro de cada feature:
 |---|---|---|
 | `img[data-lb="grupo"]` | Abre en lightbox; recorre las imágenes del mismo grupo; accesible por teclado | core/lightbox.js, a11y/index.js |
 | `[data-play]` | Abre el corto a pantalla completa | core/film.js |
-| `[data-print]` | `window.print()` (CV → PDF) | core/scroll.js |
+| `[data-print]` | `window.print()` (ahora sin uso: el botón del CV descarga `public/CV-Nuria-Cervero.pdf`) | core/scroll.js |
 | `[data-progress]` / `.c-timeline` | Timeline que se ilumina con el scroll (`--p`, `.lit`) | core/scroll.js |
 | `[data-speak]`, `data-speak-en`, `data-gender` | Botón "Escuchar" con locución | a11y/voice.js |
 | `[data-slides]` | Carrusel con fundido automático en Inicio | home/slides.js |
+| `[data-live-model="models/x.glb"]` | Modelo 3D en vivo de la portada de Inicio | home/live-model.js |
 | `.bg-video` | Vídeo de fondo que solo se reproduce mientras está visible | core/reveal.js |
 
 Las animaciones de aparición se aplican a los selectores de la constante `REVEAL` en [src/core/reveal.js](src/core/reveal.js). Si creas un bloque nuevo que deba aparecer al hacer scroll, añade su selector ahí.
 
 ### Colores
 - Todo color va en [src/styles/palette.css](src/styles/palette.css) como variable CSS. **No escribas hex sueltos en otros CSS.**
-- Paleta global: `--oceano`, `--pacific`, `--acero`, `--lavanda`, `--platino`, `--ink`… y sus canales `--x-rgb` para usar con `rgba(var(--x-rgb), .5)`.
-- Paletas por tema: `--c-*` (El corto, bajo `body.theme-corto`) e `--i-*` (Ilustración, bajo `body.theme-ilustracion`).
-- El visor 3D lee `--pacific` y `--platino` desde JS (`getComputedStyle`), así que también dependen de la paleta.
+- `palette.css` tiene cuatro bloques separados:
+  1. **Base**: `--blanco` (#ffffff) y `--negro` (#070707).
+  2. **Paleta general** (por defecto: Inicio, Mi 3D, Sobre mí, barra, pie, lightbox). Cuatro colores de identidad: `--ocean` (#104B68, principal), `--ink` (#082D40, visor 3D y fondos oscuros), `--pacific` (#78AEB2, iluminación 3D y detalles; no para texto sobre claro) y `--sunlight` (#F2C66D, llamadas a la acción y detalles; encima, texto `--ink`). Neutro de fondo `--niebla` (tinte de Pacific) y derivado `--texto-suave` para textos secundarios. Canales `--x-rgb` para `rgba(var(--x-rgb), .5)`.
+  3. **El corto**: `--c-*` bajo `body.theme-corto`.
+  4. **Ilustración**: `--i-*` bajo `body.theme-ilustracion`; el libro 3D usa `--i-book-*`, independientes de la paleta general.
+- Peso visual de la paleta general: **60 % neutros · 25 % azules · 15 % acentos**. No añadas colores nuevos: usa estos o transparencias suyas.
+- **Sin degradados entre dos colores**: fondos planos. Solo se permiten veladuras de un único color con transparencia (p. ej. para leer texto sobre vídeo).
+- El visor 3D lee `--pacific` y `--niebla` desde JS (`getComputedStyle`): deben seguir siendo hex simples (nada de `color-mix`), porque three.js no los entiende.
 
 ## 5. Visor 3D (pestaña Mi 3D)
 
 - Datos en [src/shared/data/projects.js](src/shared/data/projects.js). Cada proyecto: `{ id, title, game, model: 'models/x.glb', images: [...] }`. Opcionalmente `video` en lugar de `model` (se muestra en `<video>`). Sin `model` ni `video` → aparece como "Próximamente".
 - `images[0]` es la miniatura de la lista y la diapositiva de Inicio.
-- `viewer.js` (three.js) se carga con **`import()` dinámico** solo al abrir la pestaña por primera vez → no lo importes estáticamente o meterás three.js en el bundle inicial.
-- Cámara fija de frente: solo rota en eje vertical (sin zoom ni pan), auto-rotación que se pausa al arrastrar.
-- Los materiales del GLB **se sustituyen**: `MeshStandardNodeMaterial` usando colores de vértice (convertidos sRGB→lineal) o, si no hay, color `--platino`. Las texturas del GLB no se usan.
+- [src/shared/viewer.js](src/shared/viewer.js) (three.js) se carga siempre con **`import()` dinámico** → no lo importes estáticamente o meterás three.js en el bundle inicial. Lo usan Mi 3D (al abrir la pestaña) y la portada de Inicio (`home/live-model.js`: se descarga cuando el navegador queda libre, pausa el render cuando no se ve y en táctil va sin interacción para no bloquear el scroll). El modelo de la portada se elige con `LIVE` en `home/data.js`; conviene uno ligero.
+- Cámara fija de frente, ligeramente elevada (`ELEV` ≈ 11°, para que el suelo se vea en perspectiva): solo rota en eje vertical (sin zoom ni pan), auto-rotación que se pausa al arrastrar.
+- Suelo (`buildGround` en `shared/viewer.js`): malla `--pacific` y sombra de contacto, dibujadas como texturas de canvas que se desvanecen en círculo. La malla es una textura y no `GridHelper` a propósito: las líneas que pasan por detrás de la cámara no se dibujan. Su radio se mantiene menor que la distancia de la cámara.
+- Los materiales del GLB **se sustituyen**: `MeshStandardNodeMaterial` usando colores de vértice (convertidos sRGB→lineal) o, si no hay, color `--niebla`. Las texturas del GLB no se usan.
 - Los `.glb` están comprimidos con **meshopt** (el loader usa `MeshoptDecoder`). Pipeline de conversión (manual, sin script en el repo): originales en `Modelos/` (FBX/OBJ) → glTF con `fbx2gltf`/`obj2gltf` → optimizar con `@gltf-transform/cli` + meshopt → `public/models/<id>.glb`.
 
 ### Añadir un modelo
@@ -156,6 +163,7 @@ Las animaciones de aparición se aplican a los selectores de la constante `REVEA
 ## 7. Reglas técnicas para agentes
 
 1. **Idioma**: contenido y comentarios del código en **español**. Comentarios breves, explicando el *porqué*.
+   - **Redacción de los textos visibles: nada de «palabra: explicación».** Nada de dos puntos para introducir una aclaración («Un vistazo rápido: entra en…»). Se reescribe como frase completa o con una conjunción («Un vistazo rápido a cada proyecto. Entra en…»). Excepciones: el texto del propio libro ilustrado (es la obra) y las audiodescripciones locutadas.
 2. **Sin dependencias nuevas** ni frameworks salvo petición explícita. Vanilla JS + CSS.
 3. **Datos separados de plantillas**: contenido en `data.js` / `shared/data/`. El CV y los proyectos 3D tienen una única fuente; Inicio reutiliza esos datos (no dupliques).
 4. **Colores solo vía variables** de `palette.css`.

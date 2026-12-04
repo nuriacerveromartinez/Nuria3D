@@ -23,7 +23,7 @@ export const story = () => `
       <div>
         <h2>La historia</h2>
         <p>La historia gira en torno a una tradición familiar transmitida a través de una receta. Con un tono íntimo y nostálgico, preparar una simple sopa se convierte en una conexión con el pasado.</p>
-        <p>Al ser un corto mudo, todo recae en el <strong>acting</strong>, el lenguaje no verbal, la iluminación dramática y una banda sonora de jazz suave. Sin barreras lingüísticas: recordar a quienes ya no están es universal.</p>
+        <p>Al ser un corto mudo, todo recae en el <strong>acting</strong>, el lenguaje no verbal, la iluminación dramática y una banda sonora de jazz suave. No hay barreras lingüísticas, porque recordar a quienes ya no están es universal.</p>
       </div>
       <dl class="c-facts">
         <div><dt>Duración</dt><dd>1 minuto</dd></div>
