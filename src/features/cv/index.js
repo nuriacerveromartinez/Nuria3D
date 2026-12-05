@@ -21,7 +21,7 @@ const hero = () => `
           <a class="btn primary" href="mailto:nuriacerveromartinez@gmail.com">Email</a>
           <a class="btn ghost" href="https://www.linkedin.com/in/nuria-cervero-martinez-305bb0396" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn ghost" href="https://nuriacervero.artstation.com/" target="_blank" rel="noopener">ArtStation</a>
-          <a class="btn ghost" href="CV-Nuria-Cervero.pdf" download="CV-Nuria-Cervero.pdf">Descargar CV (PDF)</a>
+          <a class="btn ghost" href="CV-Nuria-Cervero.pdf" download="CV-Nuria-Cervero.pdf">Descargar CV</a>
         </div>
       </div>
     </div>

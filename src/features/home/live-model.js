@@ -13,6 +13,12 @@ export function initLiveModel(root) {
   let visible = false;
   let onTab = !$('#tab-inicio')?.hidden;
 
+  // Si no se puede mostrar el 3D, se enseña la imagen fija del modelo en su lugar
+  const fail = () => {
+    status.hidden = true;
+    stage.classList.add('failed');
+  };
+
   const sync = () => {
     if (!viewer) return;
     if (visible && onTab && !document.hidden) viewer.play();
@@ -34,12 +40,12 @@ export function initLiveModel(root) {
       });
       if (reduceMotion || isCalm()) viewer.setAutoRotate(false);
       if (await viewer.load(stage.dataset.liveModel)) stage.classList.add('ready');
-      else status.hidden = true; // si falla, se queda la imagen fija
+      else fail();
       sync();
     } catch (e) {
       // Sin WebGPU ni WebGL: se queda la imagen fija
       console.error(e);
-      status.hidden = true;
+      fail();
     }
   }
 

@@ -23,9 +23,15 @@
 /* Escenario del modelo en vivo: el suelo con malla lo dibuja el visor 3D */
 .home-stage { position: relative; margin: 0; height: clamp(360px, 62vh, 640px); }
 .home-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; }
+/* El lienzo no tiene marco en la portada: sus bordes se difuminan para que la malla se funda con el fondo
+   en vez de cortarse en seco (abajo y a los lados; arriba no hace falta, la malla ya se desvanece a lo lejos) */
+.home-stage canvas { -webkit-mask-image: linear-gradient(to bottom, var(--negro) 72%, transparent 97%), linear-gradient(to right, transparent, var(--negro) 14%, var(--negro) 86%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, var(--negro) 72%, transparent 97%), linear-gradient(to right, transparent, var(--negro) 14%, var(--negro) 86%, transparent); mask-composite: intersect; }
 .home-stage-poster { position: absolute; left: 50%; top: 46%; width: min(60%, 360px); aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; transform: translate(-50%, -50%); transition: opacity .6s; }
 .home-stage.ready canvas { opacity: 1; }
-.home-stage.ready .home-stage-poster { opacity: 0; }
+/* La imagen fija solo aparece si no se puede mostrar el 3D: durante la carga, el escenario queda vacío
+   (la imagen trae su propio fondo y se veía como un recuadro antes de que entrara el modelo) */
+.home-stage-poster { display: none; }
+.home-stage.failed .home-stage-poster { display: block; }
 .home-stage.interactive canvas { cursor: grab; }
 .home-stage.interactive canvas:active { cursor: grabbing; }
 .home-stage-status { position: absolute; left: 0; right: 0; bottom: 3.5rem; text-align: center; font-size: .85rem; color: var(--pacific); }

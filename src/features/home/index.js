@@ -24,7 +24,7 @@ const heroSection = () => `
           </div>
         </div>
         <figure class="home-stage" data-live-model="${hero.live.model}">
-          <img class="home-stage-poster" src="${hero.live.poster}" alt="" />
+          <img class="home-stage-poster" src="${hero.live.poster}" alt="" loading="lazy" />
           <canvas role="img" aria-label="Modelo 3D de ${hero.live.title} girando en tiempo real"></canvas>
           <p class="home-stage-status" hidden></p>
           <figcaption>
