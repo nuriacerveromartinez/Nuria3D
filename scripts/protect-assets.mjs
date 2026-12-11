@@ -192,6 +192,7 @@ async function protectShare() {
 const ICON_SRC = join(SRC, 'img/Pipo.png');
 const ICONS = [
   { file: 'favicon-32.png', size: 32 },
+  { file: 'favicon-48.png', size: 48 }, // Google pide múltiplos de 48 px para mostrarlo en los resultados
   { file: 'favicon-192.png', size: 192 },
   { file: 'apple-touch-icon.png', size: 180, bg: '#ffffff', pad: 0.12 }, // iOS rellena la transparencia de negro
 ];
@@ -232,6 +233,15 @@ async function protectIcons() {
       .toFile(dst);
     console.log(`icono    ${dst} (${((await stat(dst)).size / 1024).toFixed(1)} KB)`);
   }
+  // favicon.ico en la raíz: muchos rastreadores lo piden ahí aunque no esté enlazado.
+  // Un .ico puede contener PNG tal cual: cabecera de 6 bytes + entrada de 16 + el PNG de 48 px
+  const png = await readFile(join(OUT, 'favicon-48.png'));
+  const head = Buffer.alloc(22);
+  head.writeUInt16LE(0, 0); head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4);
+  head.writeUInt8(48, 6); head.writeUInt8(48, 7); head.writeUInt16LE(1, 10); head.writeUInt16LE(32, 12);
+  head.writeUInt32LE(png.length, 14); head.writeUInt32LE(22, 18);
+  await writeFile(join(OUT, 'favicon.ico'), Buffer.concat([head, png]));
+  console.log(`icono    ${join(OUT, 'favicon.ico')}`);
 }
 
 const imgs = await protectImages();
