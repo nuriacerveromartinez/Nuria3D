@@ -186,8 +186,57 @@ async function protectShare() {
   console.log(`compartir ${SHARE.dst} (${((await stat(SHARE.dst)).size / 1024).toFixed(0)} KB)`);
 }
 
+// Favicon: el pajarito del libro (originales/img/Pipo.png). Sin marca de agua (a 32 px no se vería), pero con metadatos.
+// El maestro tiene fondo blanco: se vuelve transparente solo el blanco conectado con el borde
+// (relleno por inundación), así el brillo blanco del ojo se conserva.
+const ICON_SRC = join(SRC, 'img/Pipo.png');
+const ICONS = [
+  { file: 'favicon-32.png', size: 32 },
+  { file: 'favicon-192.png', size: 192 },
+  { file: 'apple-touch-icon.png', size: 180, bg: '#ffffff', pad: 0.12 }, // iOS rellena la transparencia de negro
+];
+async function transparentBird() {
+  const { data, info } = await sharp(ICON_SRC).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: w, height: h } = info;
+  const white = (i) => Math.min(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]) > 225;
+  const seen = new Uint8Array(w * h);
+  const stack = [];
+  for (let x = 0; x < w; x++) stack.push(x, (h - 1) * w + x);
+  for (let y = 0; y < h; y++) stack.push(y * w, y * w + w - 1);
+  while (stack.length) {
+    const i = stack.pop();
+    if (seen[i] || !white(i)) continue;
+    seen[i] = 1;
+    data[i * 4 + 3] = 0;
+    const x = i % w;
+    if (x > 0) stack.push(i - 1);
+    if (x < w - 1) stack.push(i + 1);
+    if (i >= w) stack.push(i - w);
+    if (i < w * (h - 1)) stack.push(i + w);
+  }
+  // Recorta el margen sobrante para que el pájaro llene el icono
+  return sharp(data, { raw: { width: w, height: h, channels: 4 } }).trim().png().toBuffer();
+}
+async function protectIcons() {
+  if (!existsSync(ICON_SRC)) return;
+  const bird = await transparentBird();
+  for (const { file, size, bg, pad = 0.04 } of ICONS) {
+    const inner = Math.round(size * (1 - pad * 2));
+    const art = await sharp(bird).resize(inner, inner, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).toBuffer();
+    const dst = join(OUT, file);
+    await sharp({ create: { width: size, height: size, channels: 4, background: bg || { r: 0, g: 0, b: 0, alpha: 0 } } })
+      .composite([{ input: art, gravity: 'center' }])
+      .png({ compressionLevel: 9 })
+      .withExif({ IFD0: EXIF })
+      .withXmp(XMP)
+      .toFile(dst);
+    console.log(`icono    ${dst} (${((await stat(dst)).size / 1024).toFixed(1)} KB)`);
+  }
+}
+
 const imgs = await protectImages();
 await protectShare();
+await protectIcons();
 const models = await protectModels();
 await checkStray();
 console.log(`Listo: ${imgs} imágenes y ${models} modelos protegidos.`);
