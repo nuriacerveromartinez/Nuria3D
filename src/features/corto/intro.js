@@ -1,4 +1,5 @@
-import { I, escenas, escenaImg, referentes, boards } from './data.js';
+import { I, referentes, boards } from './data.js';
+import { montage } from './montage.js';
 import { gallery, playButtons } from './gallery.js';
 import { sketchbook } from './sketchbook.js';
 
@@ -35,15 +36,11 @@ export const story = () => `
       </dl>
     </section>`;
 
-const scene = ([n, t, d], i) => `<li class="tl-item ${i % 2 ? 'right' : 'left'}"><span class="tl-dot">${n}</span><div class="tl-card"><img src="${I(escenaImg[i])}" alt="Plano ${n}: ${t}" data-lb="escaleta" loading="lazy" /><div class="tl-body"><small>Plano ${n.padStart(2, '0')}</small><h3>${t}</h3><p>${d}</p></div></div></li>`;
-
 export const storyboard = () => `
     <section class="c-block">
       <h2>Escaleta</h2>
       <p class="c-sub">Siete planos, cada uno con una función narrativa clara.</p>
-      <ol class="c-timeline">
-        ${escenas.map(scene).join('')}
-      </ol>
+      ${montage()}
     </section>
 
     <section class="c-block">

@@ -11,7 +11,7 @@ export const hero = {
   hi: 'Hola, soy',
   name: 'Nuria Cervero',
   role: perfil.rol,
-  pitch: 'Modelo, animo e ilustro con una idea clara: acercar el arte a todo tipo de personas.',
+  pitch: 'Modelo, animo e ilustro para acercar el arte a todo tipo de personas.',
   seekTitle: 'Qué busco',
   seek: [
     'Mi primer puesto como artista 3D junior en un estudio',

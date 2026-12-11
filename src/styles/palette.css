@@ -56,6 +56,10 @@ body.theme-corto {
   --c-tomato: #c2453a;
   --c-olive: #8aa653;
   --c-wood: #a06a3c;
+  /* canales para transparencias */
+  --c-bg-rgb: 26, 17, 12;
+  --c-amber-rgb: 240, 201, 106;
+  --c-cream-rgb: 244, 232, 207;
 }
 
 

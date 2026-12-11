@@ -50,3 +50,10 @@
 .viewer-box.swap #viewer, .viewer-box.swap #viewer-video { opacity: 0; filter: blur(8px); }
 .viewer-box.video-mode .nav-arrow, .viewer-box.video-mode .viewer-count { z-index: 2; }
 @media (max-width: 800px) { .nav-arrow { width: 38px; height: 38px; font-size: 1.4rem; } }
+/* Los botones nunca se parten en dos líneas: en móvil se hacen más compactos para no tapar el modelo */
+.chip, .viewer-hint { white-space: nowrap; }
+@media (max-width: 560px) {
+  .viewer-tools { bottom: .8rem; }
+  .chip { padding: .35rem .8rem; font-size: .85rem; }
+  .viewer-hint { bottom: 3.4rem; }
+}

@@ -1,80 +1,87 @@
-import { I, fases, rigs, bookShots, soupShots, postShots } from './data.js';
-import { gallery, playButtons } from './gallery.js';
+import { I, fases, reparto, pipeline, fotogramas, bookSteps, soupShots, postSteps } from './data.js';
+import { playButtons } from './gallery.js';
 
-const frameImg = (f, alt) => `<figure><img src="${I(f)}" alt="${alt}" data-lb="frames" loading="lazy" /></figure>`;
+// Proceso por pasos (libro de recetas, postproducción): cada paso crece según la proporción de su imagen,
+// así todas quedan a la misma altura sin recortar
+const steps = (group, list) => `
+      <ol class="c-steps">
+        ${list.map(([f, ar, t, d], i) => `<li style="--ar:${ar}"><figure><img src="${I(f)}" alt="${t}" data-lb="${group}" loading="lazy" /></figure><div class="c-step-txt"><span class="c-step-n">${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${d}</p></div></li>`).join('')}
+      </ol>`;
+
 
 export const production = () => `
     <section class="c-block">
       <h2>Producción en Maya</h2>
-      <p class="c-sub">Flujo directo con curvas activas y un pulido exhaustivo en el Graph Editor.</p>
-      <div class="c-two">
-        <div>
-          <h3>Personajes y assets</h3>
-          <p>Para centrar el tiempo en la actuación usé rigs profesionales de <strong>ProRigs</strong>: un abuelo con gran rango de deformación facial y corporal, y una madre joven de poses suaves y tiernas para el flashback.</p>
-          <h3>Pipeline de animación</h3>
-          <ul class="c-list">
-            <li><strong>Animación directa:</strong> evaluar el ritmo desde el primer momento, en sintonía con el jazz.</li>
-            <li><strong>Pulido en el Graph Editor:</strong> arcos suaves, sin movimientos «floaty», con peso y cadencia propios de un anciano.</li>
-            <li><strong>Holds y microexpresiones:</strong> pestañeos, cejas y comisuras para pasar de la sorpresa a la sonrisa nostálgica.</li>
-          </ul>
-        </div>
-        ${gallery('rigs', rigs, 'two')}
+      <p class="c-sub">Para centrar el tiempo en la actuación usé rigs profesionales de <strong>ProRigs</strong>.</p>
+
+      <!-- Reparto: fichas de personaje -->
+      <div class="c-cast">
+        ${reparto.map(([f, name, role, d]) => `<figure><img src="${I(f)}" alt="Rig de ${name.toLowerCase()} en Maya" data-lb="rigs" loading="lazy" /><figcaption><p class="c-mood">${role}</p><h3>${name}</h3><p>${d}</p></figcaption></figure>`).join('')}
       </div>
-      <div class="c-frames">
-        ${frameImg('frame-abuelo.webp', 'Abuelo')}
-        ${frameImg('frame-abuelo-sopa.webp', 'Abuelo probando la sopa')}
-        ${frameImg('frame-madre.webp', 'Madre en el flashback')}
+
+      <!-- Pipeline de animación en tres tiempos -->
+      <h3 class="c-minor">Pipeline de animación</h3>
+      <ol class="c-trials c-beats">
+        ${pipeline.map(([t, d], i) => `<li class="ok"><span class="c-trial-dot" aria-hidden="true">${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}
+      </ol>
+
+      <!-- Resultado: fotogramas en formato cine, unidos como una tira -->
+      <div class="c-reel">
+        ${fotogramas.map(([f, alt]) => `<figure><img src="${I(f)}" alt="${alt}" data-lb="frames" loading="lazy" /></figure>`).join('')}
       </div>
+      <p class="c-reel-cap">Fotogramas finales del corto</p>
     </section>
 
     <section class="c-block">
       <h2>Libro de recetas</h2>
       <p class="c-sub">Modelo base descargado; todo el diseño gráfico y texturizado es propio.</p>
-      <div class="c-two">
-        <div>
-          <p>Diseñé desde cero en <strong>Photoshop</strong> la portada y la receta interior (en inglés, por coherencia con el título), y la texturicé en <strong>Substance Painter</strong> con un acabado envejecido y desgastado que refuerza el tono nostálgico.</p>
-        </div>
-        ${gallery('book', bookShots, 'three')}
-      </div>
+      ${steps('book', bookSteps)}
     </section>`;
 
 export const light = () => `
     <section class="c-block">
       <h2>Luz como motor emocional</h2>
       <p class="c-sub">Cinco cámaras y dos atmósferas opuestas.</p>
-      <div class="c-light">
-        <article class="night">
-          <h3>El presente solitario</h3>
-          <p>Noche. Exterior frío y oscuro; interior con focos cálidos y dorados sobre la vitrocerámica y lámparas auxiliares. Soledad, pero también el calor del hogar.</p>
-          <img src="${I('Cuadro.webp')}" alt="Escena nocturna" data-lb="light" loading="lazy" />
-        </article>
-        <article class="day">
-          <h3>El recuerdo de la madre</h3>
-          <p>Día. Luz difusa, suave y sobreexpuesta, sin sombras duras, para transmitir la pureza atemporal de los recuerdos felices.</p>
-          <img src="${I('frame-madre.webp')}" alt="Flashback diurno" data-lb="light" loading="lazy" />
-        </article>
+      <!-- Díptico: noche y día unidos a la misma altura, sin cajas; el contraste lo dan las propias imágenes -->
+      <div class="c-diptych">
+        <figure class="night">
+          <img src="${I('Cuadro.webp')}" alt="Escena nocturna de la cocina, iluminada por una lámpara cálida" data-lb="light" loading="lazy" />
+          <figcaption>
+            <p class="c-mood">Noche · presente</p>
+            <h3>El presente solitario</h3>
+            <p>Exterior frío y oscuro; interior con focos cálidos y dorados sobre la vitrocerámica y lámparas auxiliares. Soledad, pero también el calor del hogar.</p>
+          </figcaption>
+        </figure>
+        <figure class="day">
+          <img src="${I('frame-madre.webp')}" alt="Flashback diurno con la madre bañada en luz suave" data-lb="light" loading="lazy" />
+          <figcaption>
+            <p class="c-mood">Día · recuerdo</p>
+            <h3>El recuerdo de la madre</h3>
+            <p>Luz difusa, suave y sobreexpuesta, sin sombras duras, para transmitir la pureza atemporal de los recuerdos felices.</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="c-block">
       <h2>El dilema de la sopa</h2>
       <p class="c-sub">El mayor reto técnico fue equilibrar calidad y viabilidad.</p>
-      <ol class="c-phases">
-        ${fases.map(([n, t, d]) => `<li><span class="n">${n}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('')}
+      <ol class="c-trials">
+        ${fases.map(([n, t, d], i, all) => {
+          const ok = i === all.length - 1; // la última prueba es la que se quedó
+          return `<li class="${ok ? 'ok' : 'off'}"><span class="c-trial-dot" aria-hidden="true">${n}</span><p class="c-trial-tag">${ok ? 'Solución' : 'Descartada'}</p><h3>${t}</h3><p>${d}</p></li>`;
+        }).join('')}
       </ol>
-      ${gallery('soup', soupShots, 'two')}
+      <div class="c-row">
+        ${soupShots.map(([f, cap, ar]) => `<figure style="--ar:${ar}"><img src="${I(f)}" alt="${cap}" data-lb="soup" loading="lazy" /><figcaption>${cap}</figcaption></figure>`).join('')}
+      </div>
     </section>`;
 
 export const wrapUp = () => `
     <section class="c-block">
       <h2>Postproducción y sonido</h2>
-      <div class="c-two">
-        <div>
-          <p>Montaje en <strong>Premiere</strong> y efectos en <strong>After Effects</strong>, conectados con Dynamic Link. Hice pruebas tipográficas hasta dar con un trazo grueso y fluido, animado con máscaras y Stroke para simular una pluma, en blanco crema para contrastar con la fachada oscura.</p>
-          <p>La banda sonora es un jazz suave de tempo medio-alegre, sincronizado con los momentos clave de la animación.</p>
-        </div>
-        ${gallery('post', postShots, 'three')}
-      </div>
+      <p class="c-sub">La banda sonora es un jazz suave de tempo medio-alegre, sincronizado con los momentos clave de la animación.</p>
+      ${steps('post', postSteps)}
     </section>
 
     <section class="c-block c-quote">

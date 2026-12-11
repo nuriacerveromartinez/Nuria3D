@@ -165,7 +165,29 @@ async function checkStray() {
   }
 }
 
+// Imagen de vista previa al compartir el enlace (og:image). Va en JPG (lo entienden todas las redes y apps de
+// mensajería) y en la raíz, fuera de /img/, porque robots.txt bloquea /img/ y los lectores de enlaces no la verían.
+// 1200×630 es el tamaño estándar; lleva la misma marca y metadatos que el resto.
+const SHARE = {
+  src: join(SRC, 'img/libro-ilustrado/Portada-principal.png'),
+  crop: { left: 390, top: 640, width: 3300, height: 1733 }, // los cinco niños de la portada del libro
+  dst: join(OUT, 'compartir.jpg'),
+};
+async function protectShare() {
+  const [w, h] = [1200, 630];
+  await sharp(SHARE.src)
+    .extract(SHARE.crop)
+    .resize(w, h, { fit: 'cover' })
+    .composite([{ input: watermark(w, h), top: 0, left: 0 }])
+    .jpeg({ quality: 85, mozjpeg: true })
+    .withExif({ IFD0: EXIF })
+    .withXmp(XMP)
+    .toFile(SHARE.dst);
+  console.log(`compartir ${SHARE.dst} (${((await stat(SHARE.dst)).size / 1024).toFixed(0)} KB)`);
+}
+
 const imgs = await protectImages();
+await protectShare();
 const models = await protectModels();
 await checkStray();
 console.log(`Listo: ${imgs} imágenes y ${models} modelos protegidos.`);

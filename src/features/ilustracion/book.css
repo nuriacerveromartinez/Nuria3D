@@ -48,3 +48,14 @@
 .nav-arrow-s { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--i-book-line); background: transparent; color: var(--i-book-line); font-size: 1.6rem; line-height: 1; cursor: pointer; transition: background .25s, color .25s, transform .25s, opacity .25s; }
 .nav-arrow-s:hover:not(:disabled) { background: var(--i-book-line); color: var(--i-book-light); transform: scale(1.08); }
 .nav-arrow-s:disabled { opacity: .3; cursor: default; }
+/* En móvil el libro abierto ocupa todo el ancho disponible (dos páginas = 96 % del bloque).
+   Cerrado solo se ve una página y quedaba diminuto: entonces se amplía (--k) y al abrirse vuelve a su tamaño.
+   --open lo calcula book-3d.js (0 cerrado, 1 abierto), así que el cambio acompaña al giro de la tapa.
+   El relleno vertical reserva el espacio de la ampliación para que no se recorte ni empuje el contenido. */
+@media (max-width: 700px) {
+  .il-book-section { container-type: inline-size; }
+  .book-wrap { --pw: 48cqi; --k: calc(1 + (1 - var(--open)) * .6); padding: calc(1.2rem + var(--pw) * .3) 0 calc(2.2rem + var(--pw) * .3); }
+  /* La traslación se multiplica por --k para que la tapa siga centrada al ampliar */
+  .book { transform: translateX(calc(var(--pw) * var(--s) * var(--k))) scale(var(--k)); }
+  .book-ground { bottom: calc(.8rem + var(--pw) * .3); transform: translate(calc(-50% + var(--pw) * var(--s) * var(--k)), calc(var(--pw) * (var(--k) - 1) / 2)) scaleX(calc((.55 + var(--open) * .45) * var(--k))); }
+}

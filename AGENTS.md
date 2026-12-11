@@ -105,6 +105,7 @@ Separación habitual dentro de cada feature:
 | `[data-progress]` / `.c-timeline` | Timeline que se ilumina con el scroll (`--p`, `.lit`) | core/scroll.js |
 | `[data-speak]`, `data-speak-en`, `data-gender` | Botón "Escuchar" con locución | a11y/voice.js |
 | `[data-slides]` | Carrusel con fundido automático en Inicio | home/slides.js |
+| `[data-montage]` | Escaleta del corto como mesa de montaje (monitor + línea de tiempo; en escritorio se fija y avanza con el scroll) | corto/montage.js |
 | `[data-live-model="models/x.glb"]` | Modelo 3D en vivo de la portada de Inicio | home/live-model.js |
 | `.bg-video` | Vídeo de fondo que solo se reproduce mientras está visible | core/reveal.js |
 
@@ -188,6 +189,7 @@ Toda la obra publicada (imágenes, ilustraciones, fotogramas, vídeos, modelos 3
   - **Imágenes** (jpg/jpeg/png/webp): se **reducen a un máximo de 1500 px en el lado largo** (nunca se amplían; protege frente a la impresión no autorizada: 1500 px a 300 ppp ≈ 12,7 cm), llevan **72 ppp** en el EXIF, y se publican **siempre como `.webp`** a calidad 92 (`smartSubsample`, alfa al 100 %; PSNR ≥ 43 dB, sin diferencia visible y ~10 veces menos peso). En el código, **todas las rutas de imagen terminan en `.webp`**, aunque el maestro sea PNG/JPG. Marca de agua `© Nuria Cervero` **pequeña y casi transparente en la esquina inferior derecha** (tamaño ≈2,2 % del lado menor, opacidad ≈0,24), y metadatos EXIF (Artist, Copyright) + XMP (dc:creator, dc:rights, xmpRights:Marked/Owner/UsageTerms, `plus:DataMining = DMI-PROHIBITED-EXCEPTSEARCHENGINEINDEXING`).
   - **Modelos .glb**: `asset.copyright` y `asset.extras` (autora, derechos, prohibición de minería/IA). Solo se reescribe el bloque JSON; la geometría meshopt no se recomprime.
   - **GIF y vídeos**: se copian sin cambios (sin marca visible).
+  - **Imagen para compartir** (`og:image` de `index.html`): `public/compartir.jpg`, 1200×630, recorte de los cinco niños de `originales/img/libro-ilustrado/Portada-principal.png` (constante `SHARE`). Va en JPG y en la raíz, fuera de `/img/`, porque `robots.txt` bloquea `/img/` y WhatsApp/redes no podrían leerla. Lleva la misma marca y metadatos.
   - Antes de generar, borra de `public/img` las versiones que va a regenerar (también PNG/JPG antiguos); lo que no tenga maestro no se borra.
   - Avisa (`⚠ Sin original protegido`) si en `public/` hay algo que no sale de `originales/`.
   - Es idempotente: parte siempre de los maestros, así que no acumula marcas.

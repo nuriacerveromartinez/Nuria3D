@@ -100,10 +100,14 @@ button.btn.primary { background: var(--sunlight); color: var(--ink); }
 .path small { color: var(--texto-suave); letter-spacing: .08em; text-transform: uppercase; font-size: .75rem; }
 .path strong { color: var(--ocean); font-size: 1.05rem; }
 .path span { color: var(--ocean); opacity: .8; font-size: .9rem; }
-.work { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: center; margin-top: 2.2rem; padding: 1.2rem; border-radius: 20px; background: var(--blanco); color: var(--ocean); text-decoration: none; border: 2px solid transparent; transition: transform .4s cubic-bezier(.2,.7,.2,1), box-shadow .4s, border-color .3s; }
+/* Cada trabajo sin tarjeta: carrusel y texto directamente sobre el fondo, separados del anterior por una línea fina */
+.work { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 4vw, 3.5rem); align-items: center; margin-top: 3rem; padding-top: 3rem; position: relative; border-top: 1px solid rgba(var(--ocean-rgb), .16); color: var(--ocean); text-decoration: none; }
+.work:first-of-type { margin-top: 2rem; }
+/* Toque amarillo: la línea separadora empieza con un tramo corto, como la rayita bajo los títulos */
+.work::before { content: ''; position: absolute; top: -2px; left: 0; width: 48px; height: 3px; border-radius: 3px; background: var(--sunlight); }
 .work:nth-of-type(even) { grid-template-columns: 1fr 1.3fr; }
 .work:nth-of-type(even) .work-imgs { order: 2; }
-.work:hover { transform: translateY(-6px); border-color: var(--pacific); box-shadow: 0 18px 38px rgba(var(--ocean-rgb),.25); }
+/* Al pasar el ratón solo reaccionan la imagen (zoom suave) y la flecha, sin levantar ningún bloque */
 .work-imgs { display: grid; gap: .5rem; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); height: clamp(200px, 24vw, 280px); overflow: hidden; border-radius: 14px; }
 .work-imgs img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 10px; background: var(--ocean); transition: transform .5s; }
 .work-imgs.contain img { object-fit: contain; background: var(--blanco); }
@@ -130,11 +134,12 @@ button.btn.primary { background: var(--sunlight); color: var(--ink); }
 .work-slides.contain .slide figcaption { background: none; color: var(--ocean); align-items: center; text-align: center; padding: 0 1rem; }
 .work-slides.contain .slide-dots i { background: rgba(var(--ocean-rgb), .25); }
 .work-slides.contain .slide-dots i.on { background: var(--ocean); }
-.work-text { display: flex; flex-direction: column; gap: .5rem; align-self: start; }
+.work-text { display: flex; flex-direction: column; gap: .6rem; align-self: center; }
 .work-text small { text-transform: uppercase; letter-spacing: .15em; font-size: .75rem; color: var(--texto-suave); }
 .work-text h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); }
-.work-text .go { margin-top: .5rem; font-weight: 600; color: var(--ocean); transition: transform .3s; }
-.work:hover .go { transform: translateX(6px); }
+/* Enlace con subrayado amarillo (como en Sobre mí) que se encoge al pasar el ratón */
+.work-text .go { align-self: flex-start; margin-top: .5rem; padding-bottom: .25rem; font-weight: 600; color: var(--ocean); background: linear-gradient(var(--sunlight), var(--sunlight)) 0 100% / 100% 3px no-repeat; transition: background-size .35s, transform .3s; }
+.work:hover .go { background-size: 40% 3px; transform: translateX(6px); }
 .cta-end { text-align: center; padding-bottom: 4rem; }
 .cta-end .cta { justify-content: center; }
 .cta-end h2::after { margin-inline: auto; }

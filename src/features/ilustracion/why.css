@@ -73,11 +73,27 @@ html.why-lock { overflow: hidden; }
 @keyframes why-sign { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes why-draw { from { stroke-dashoffset: 220; } to { stroke-dashoffset: 0; } }
 
+/* En móvil todo cabe en la pantalla sin hacer scroll: ilustración más baja y texto más compacto */
 @media (max-width: 700px) {
-  .why-body { grid-template-columns: 1fr; }
-  .why-art { max-width: 300px; margin-inline: auto; }
-  .why-art img { max-height: 34vh; }
-  .why-note { --line: 1.95rem; }
+  .why-panel { max-height: 96dvh; padding: calc(1rem + 26px) 1.1rem 1.2rem; }
+  .why-body { grid-template-columns: 1fr; gap: .5rem; }
+  .why-art { max-width: 240px; margin-inline: auto; }
+  .why-art img { max-height: 22vh; max-height: 22dvh; }
+  .why-note { --line: 1.65rem; }
+  /* La línea de margen no sobresale por abajo: si no, la hoja tendría unos píxeles de scroll */
+  .why-note::before { bottom: 0; }
+  .why-note .il-eyebrow { margin-bottom: .2rem; }
+  .why-note h2 { font-size: 2.1rem; }
+  .why-underline { height: 12px; margin: .1rem 0 .5rem; }
+  .why-lines p { font-size: 1.08rem; }
+  /* La firma ocupa solo su ancho: girada a todo lo ancho bajaba por la izquierda y daba scroll */
+  .why-sign { width: fit-content; margin: .3rem 0 .3rem auto; font-size: 1.7rem; }
+}
+/* Móviles bajos: un poco más de recorte para que siga cabiendo */
+@media (max-width: 700px) and (max-height: 700px) {
+  .why-art img { max-height: 16dvh; }
+  .why-note { --line: 1.5rem; }
+  .why-lines p { font-size: 1rem; }
 }
 
 /* Sin animaciones: la hoja aparece sin moverse y la nota ya está escrita */
